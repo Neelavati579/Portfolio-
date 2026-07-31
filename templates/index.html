@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neelavati Mathad — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --surface: #121826;
+            --surface-2: #171f30;
+            --line: #263049;
+            --text: #e7ecf3;
+            --muted: #8290a8;
+            --accent: #5fe1c0;
+            /* mint / query result */
+            --accent-2: #f2b84b;
+            /* amber / cursor & highlights */
+            --danger: #ef6f6f;
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(95, 225, 192, 0.06), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(242, 184, 75, 0.05), transparent 40%);
+            color: var(--text);
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #06110d;
+        }
+
+        .wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 88px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.02em;
+            margin: 0 0 18px;
+        }
+
+        .eyebrow::before {
+            content: "-- ";
+            color: var(--accent);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(11, 14, 20, 0.85);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .nav .logo span {
+            color: var(--accent);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 26px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav a {
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--muted);
+            transition: color .15s ease;
+        }
+
+        .nav a:hover,
+        .nav a:focus-visible {
+            color: var(--accent);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .nav ul {
+                display: none;
+            }
+        }
+
+        .hero {
+            padding: 80px 0 60px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .terminal {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+        }
+
+        .terminal-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot.r {
+            background: #ef6f6f;
+        }
+
+        .dot.y {
+            background: #f2b84b;
+        }
+
+        .dot.g {
+            background: #5fe1c0;
+        }
+
+        .terminal-title {
+            margin-left: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .terminal-body {
+            padding: 26px 24px 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+
+        .query-line {
+            color: var(--muted);
+        }
+
+        .query-line .kw {
+            color: var(--accent);
+        }
+
+        .query-line .str {
+            color: var(--accent-2);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--accent-2);
+            vertical-align: -3px;
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        table.result {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        table.result th {
+            text-align: left;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        table.result td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--line);
+            color: var(--text);
+            vertical-align: top;
+        }
+
+        table.result tr:last-child td {
+            border-bottom: none;
+        }
+
+        .row-count {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hero-cta {
+            margin-top: 26px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid var(--line);
+            transition: all .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #06110d;
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .btn.primary:hover {
+            background: #7bebce;
+        }
+
+        .btn.ghost {
+            color: var(--text);
+        }
+
+        .btn.ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px;
+        }
+
+        .about-grid p {
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+        }
+
+        .stat-card+.stat-card {
+            margin-top: 14px;
+        }
+
+        .stat-card .k {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-card .v {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-2);
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 720px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .schema {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .schema thead th {
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            padding: 12px 16px;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .schema td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .schema tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schema td.field {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .schema td.type {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-2);
+            font-size: 12px;
+        }
+
+        .schema tr:hover td {
+            background: rgba(95, 225, 192, 0.04);
+        }
+
+        .record {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 26px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .record::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+        }
+
+        .record-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .record-head h3 {
+            font-size: 19px;
+            color: var(--text);
+        }
+
+        .record-id {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .record p.desc {
+            margin: 14px 0 18px;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            color: var(--accent-2);
+            padding: 5px 10px;
+            border-radius: 100px;
+        }
+
+        .record-footer {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .record-footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .record-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .add-row {
+            margin-top: 18px;
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+            padding: 18px 22px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-row .plus {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .edu-table th {
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 10px 4px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .edu-table td {
+            padding: 16px 4px;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+        }
+
+        .edu-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .edu-table td.score {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .insert-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+        }
+
+        .insert-card .mono-line {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 24px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+        }
+
+        footer .accent {
+            color: var(--accent);
+        }
+
+        h2.section-title {
+            font-size: 26px;
+            color: var(--text);
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .terminal-body {
+                font-size: 12.5px;
+            }
+
+            table.result {
+                font-size: 12px;
+            }
+
+            h2.section-title {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="nav">
+            <div class="logo">neelavati<span>.dev</span></div>
+            <ul>
+                <li><a href="#about">about</a></li>
+                <li><a href="#skills">skills</a></li>
+                <li><a href="#projects">projects</a></li>
+                <li><a href="#education">education</a></li>
+                <li><a href="#contact">contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="wrap">
+
+        <section class="hero" id="top">
+            <div class="terminal">
+                <div class="terminal-bar">
+                    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                    <span class="terminal-title">profile.sql — connected</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="query-line">
+                        <span class="kw">SELECT</span> * <span class="kw">FROM</span> students
+                        <span class="kw">WHERE</span> name = <span class="str">'Neelavati Mathad'</span>;<span
+                            class="cursor"></span>
+                    </div>
+                    <table class="result">
+                        <thead>
+                            <tr>
+                                <th>field</th>
+                                <th>value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>role</td>
+                                <td>BCA Student &mdash; aspiring Software Engineer / Data Analyst</td>
+                            </tr>
+                            <tr>
+                                <td>currently</td>
+                                <td>5th semester, BCA</td>
+                            </tr>
+                            <tr>
+                                <td>based_in</td>
+                                <td>Gadag, Karnataka</td>
+                            </tr>
+                            <tr>
+                                <td>stack</td>
+                                <td>Python · Java · C · SQL · HTML/CSS · MERN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="row-count">1 row returned</div>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a class="btn primary" href="#projects">view_projects()</a>
+                <a class="btn ghost" href="#contact">get_in_touch()</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <p class="eyebrow">About</p>
+            <div class="about-grid">
+                <p>
+                    I'm a final-year BCA student building a foundation across programming,
+                    databases, and full-stack development, aiming for a fresher role in
+                    software engineering, data science, or IT. I like problems that come
+                    down to a clean data model and a clear query &mdash; and I'm currently
+                    practicing turning that habit of mind into shipped, working software.
+                </p>
+                <div>
+                    <div class="stat-card">
+                        <div class="k">BCA CGPA</div>
+                        <div class="v">8.72</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="k">12th standard</div>
+                        <div class="v">90.66%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="k">10th standard</div>
+                        <div class="v">95.20%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <p class="eyebrow">Skills</p>
+            <h2 class="section-title">schema: skills</h2>
+            <table class="schema">
+                <thead>
+                    <tr>
+                        <th>field</th>
+                        <th>type</th>
+                        <th>notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field">python</td>
+                        <td class="type">language</td>
+                        <td>Core language for problem-solving and scripting</td>
+                    </tr>
+                    <tr>
+                        <td class="field">java</td>
+                        <td class="type">language</td>
+                        <td>Object-oriented programming fundamentals</td>
+                    </tr>
+                    <tr>
+                        <td class="field">c</td>
+                        <td class="type">language</td>
+                        <td>Procedural programming, data structures foundation</td>
+                    </tr>
+                    <tr>
+                        <td class="field">sql</td>
+                        <td class="type">database</td>
+                        <td>Querying, schema design, CRUD operations</td>
+                    </tr>
+                    <tr>
+                        <td class="field">html_css</td>
+                        <td class="type">frontend</td>
+                        <td>Structure and styling for web interfaces</td>
+                    </tr>
+                    <tr>
+                        <td class="field">mern_stack</td>
+                        <td class="type">full-stack</td>
+                        <td>MongoDB · Express · React · Node.js</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="projects">
+            <p class="eyebrow">Projects</p>
+            <h2 class="section-title">records: projects (1)</h2>
+
+            <div class="record">
+                <div class="record-head">
+                    <h3>Student Records App</h3>
+                    <span class="record-id">id: 0001</span>
+                </div>
+                <p class="desc">
+                    A full-stack application for managing student records &mdash; add, update,
+                    search, and delete entries &mdash; built to practice end-to-end CRUD
+                    design across a real database.
+                </p>
+                <div class="tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">React.js</span>
+                    <span class="tag">MongoDB</span>
+                    <span class="tag">MERN Stack</span>
+                </div>
+                <div class="record-footer">
+                    <span>type: full-stack CRUD application</span>
+                    <a href="#">view_repo &rarr;</a>
+                </div>
+            </div>
+
+            <div class="add-row">
+                <span class="plus">+</span> next project loading &mdash; more records coming soon
+            </div>
+        </section>
+
+        <section id="education">
+            <p class="eyebrow">Education</p>
+            <h2 class="section-title">academic record</h2>
+            <table class="edu-table">
+                <thead>
+                    <tr>
+                        <th>qualification</th>
+                        <th>institution</th>
+                        <th>score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>BCA (5th semester)</td>
+                        <td>KLE JT BCA, Gadag &mdash; Karnataka University, Dharwad</td>
+                        <td class="score">8.72 CGPA</td>
+                    </tr>
+                    <tr>
+                        <td>12th Standard</td>
+                        <td>&mdash;</td>
+                        <td class="score">90.66%</td>
+                    </tr>
+                    <tr>
+                        <td>10th Standard</td>
+                        <td>&mdash;</td>
+                        <td class="score">95.20%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact">
+            <p class="eyebrow">Contact</p>
+            <h2 class="section-title">INSERT INTO conversations</h2>
+            <div class="insert-card">
+                <p class="mono-line">-- open to fresher roles in software engineering, data science &amp; IT</p>
+                <div class="contact-links">
+                    <a class="btn primary" href="mailto:neelavatimathada@gmail.com">email me</a>
+                    <a class="btn ghost" href="tel:8147142979">call: 81471 42979</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        Gadag, Karnataka &middot; built with <span class="accent">&lt;/&gt;</span> and a lot of SQL practice
+    </footer>
+
+</body>
+
+</html>
